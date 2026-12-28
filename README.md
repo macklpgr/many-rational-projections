@@ -14,7 +14,7 @@ Who proved what before:
 - Sam Vaseghi ([Zenodo](https://doi.org/10.5281/zenodo.25327186)), Astra ([Zenodo](https://doi.org/10.5281/zenodo.25683472)) and Eric Li ([arXiv:2612.38451](https://arxiv.org/abs/2612.38451)) proved that the gap has order 1/D for each fixed k.
 - The order 1/(kD) is due to Astra, who proved 1/(360(k+1)D + 5) ≤ δ(k, D) ≤ 2/(kD + 1). New here is that the constant is one. Theorem 2 improves Astra's constants, and its lower bound refines Astra's proof.
 
-The paper: [PDF](paper/main.pdf), [source](paper/main.tex).
+The paper: [PDF](paper/main.pdf), [source](paper/main.tex), [Hexagon 2612.10381](https://hexagonmath.org/2612.10381), [interactive page](https://onlytheorems.com/paper/many-rational-projections).
 
 ## Lean
 
