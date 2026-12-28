@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite both this repository and the paper it verifies."
+title: "Sum–Difference Exponents and Rational Complexity in Lean"
+type: software
+authors:
+  - family-names: Li
+    given-names: Eric
+    affiliation: Princeton University
+date-released: 2026-12-23
+license: Apache-2.0
+keywords: [lean4, mathlib, formal verification, additive combinatorics, Kakeya]
+references:
+  - type: unpublished
+    title: "A proof of Tao's conjecture on sum–difference exponents and rational complexity"
+    authors:
+      - family-names: Li
+        given-names: Eric
+        affiliation: Princeton University
+    year: 2026

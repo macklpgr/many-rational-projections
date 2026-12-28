@@ -1,0 +1,28 @@
+name = "many-rational-projections"
+version = "1.0.0"
+defaultTargets = ["Statements", "Audit"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "SumDifference"
+srcDir = "vendor/li/lean"
+roots = ["AllExponents", "Dense", "Dilation", "EvalArithmetic", "FixedK", "Information", "LongRows", "Monomials", "Pascal", "ProjectionBounds", "RationalSlopes", "Recover", "Running", "SampleCost", "Sampling", "SamplingInequality", "SharpExamples", "Strips", "SumsetBounds", "Total", "Upper", "VectorDilates", "Width"]
+
+[[lean_lib]]
+name = "EntropyRefinement"
+srcDir = "vendor/astra/lean"
+roots = ["ReuseEntropy", "ReuseEntropyNoise", "ReuseEntropyProducts", "ReuseEntropyRules", "ReuseEntropyShannon", "ReuseEntropyShared", "SlopesA3Closed", "SlopesArrayEq9", "SlopesAuxLaw", "SlopesAuxState", "SlopesCInputs", "SlopesCardTransfer", "SlopesCellLaw", "SlopesClone", "SlopesCloneIndep", "SlopesCopyBudget", "SlopesDiminishing", "SlopesEq14", "SlopesEq15", "SlopesEq9", "SlopesExtension", "SlopesFieldProjection", "SlopesFiniteSpec", "SlopesFold", "SlopesFullLawScope", "SlopesGrid", "SlopesGridBudget", "SlopesGridEntropy", "SlopesGridInfo", "SlopesIndependentBlocks", "SlopesIteration", "SlopesLemmaC", "SlopesLemmaD", "SlopesLemmaE", "SlopesLetterBudget", "SlopesListBudget", "SlopesMixture", "SlopesMonomial", "SlopesNearMin", "SlopesPolynomialCount", "SlopesPolynomialSlots", "SlopesPrefixArrays", "SlopesPrefixes", "SlopesProjectionFinish", "SlopesRecover", "SlopesSelect", "SlopesSharedRegress", "SlopesSublist", "SlopesTensor", "SlopesTheoremB", "SlopesTriangle", "SlopesUncondition", "SlopesWord", "SlopesZeroMass"]
+
+[[lean_lib]]
+name = "Projections"
+globs = ["Projections.+"]
+
+[[lean_lib]]
+name = "Statements"
+
+[[lean_lib]]
+name = "Audit"

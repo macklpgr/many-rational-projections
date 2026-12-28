@@ -1,0 +1,682 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,top=26mm,bottom=27mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,microtype,fancyhdr,xcolor,booktabs}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true]{hyperref}
+\definecolor{coal}{HTML}{242424}
+\definecolor{slate}{HTML}{494949}
+\hypersetup{pdftitle={Arithmetic projections with many rational slopes},
+pdfauthor={Mack Grenfell},
+pdfsubject={The sharp dependence of sum-difference exponents on the number of slopes},
+linkcolor=coal,citecolor=coal,urlcolor=coal}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape Arithmetic projections with many rational slopes}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-3ex plus -1ex minus -.2ex}
+{1.35ex plus .2ex}{\normalfont\large\bfseries\color{coal}}}
+\makeatother
+\newtheoremstyle{paper}{7pt}{7pt}{\itshape}{}{\color{coal}\bfseries}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\SD}{\operatorname{SD}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bfr}{\mathbf r}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=9000\clubpenalty=9000\raggedbottom
+\linespread{1.035}
+\begin{document}
+\thispagestyle{first}
+\begingroup\setlength{\parindent}{0pt}
+{\fontsize{23}{27}\selectfont\bfseries Arithmetic projections with\\many rational slopes\par}
+\vspace{8pt}
+{\large Mack Grenfell\hfill{\normalsize 28 December 2026}\par}
+\endgroup\vspace{11pt}
+\noindent
+\begingroup\small\textbf{Abstract.}
+Suppose that $x$, $y$, $x+y$ and $x+r_iy$ $(1\le i\le k)$ each take at most $N$ values on a finite set of rational pairs, and let $s=P(r_1,\dots,r_k)/Q(r_1,\dots,r_k)$, where $P,Q$ are integer polynomials of degree at most $D$ with coefficients at most $2^D$ in absolute value. Then $x+sy$ takes at most $N^{2-\delta}$ values for some $\delta>0$. Let $\delta(k,D)$ be the best $\delta$ that works for all $r_i$ and all $s$ of complexity exactly $D$. Astra showed that $\delta(k,D)$ has order $1/(kD)$. We show that the constant is one, uniformly in the degree:
+\[
+ \sup_{D\ge1}\bigl|\,kD\,\delta(k,D)-1\,\bigr|=O\Bigl(\sqrt{\tfrac{\log 2k}{k}}\Bigr)\qquad(k\to\infty).
+\]
+For all $k,D\ge1$ we also prove
+$\frac1{24(k+1)D+5}\le\delta(k,D)\le\frac1{(k+1)D+2}$. The examples are lattice squares seen in a moving projective frame. The lower bound is an entropy argument: both polynomials are factored simultaneously by commuting matrices whose entries are short products of slopes, and the resulting sums are estimated for a law which is nearly extremal at a well-chosen scale. All these bounds have been checked in Lean.\par\endgroup
+
+\section{Results}
+
+For $r\in\Q$ put $\pi_r(x,y)=x+ry$, and put $\pi_\infty(x,y)=y$. Let
+\[
+ R=\{0,1,\infty,r_1,\dots,r_k\}
+\]
+have $k+3$ distinct elements and let $s\in\Q\setminus R$. Write $\SD(R;s)$ for the least $\sigma$ such that
+\begin{equation}\label{card}
+ |\pi_s(E)|\le\Bigl(\max_{r\in R}|\pi_r(E)|\Bigr)^{\sigma}\qquad(\varnothing\ne E\subset\Q^2\text{ finite}).
+\end{equation}
+Since $x$ and $y$ determine the point, $\SD(R;s)\le2$. The same least exponent governs the Shannon entropies of the projections of a random pair \cite[Prop.~9]{Li}. Following Tao \cite[Def.~1.1]{Tao}, the \emph{rational complexity} of $s$ is the least integer $D\ge1$ for which
+\begin{equation}\label{rep}
+ s=\frac{P(r_1,\dots,r_k)}{Q(r_1,\dots,r_k)},\qquad Q(r_1,\dots,r_k)\ne0,
+\end{equation}
+with integer polynomials $P,Q$ of total degree at most $D$ and coefficients of absolute value at most $2^D$. We say that such $P,Q$ have \emph{budget} $D$. For $k,D\ge1$ let
+\[
+ \delta(k,D)=\inf\{\,2-\SD(R;s)\,\},
+\]
+the infimum over all configurations with $k$ extra slopes and complexity exactly $D$.
+
+\begin{thm}\label{sharp}
+There is an absolute constant $C$ such that, for all integers $k,D\ge1$,
+\[
+ \bigl|\,kD\,\delta(k,D)-1\,\bigr|\le C\sqrt{\frac{\log 2k}{k}} .
+\]
+In particular $kD\,\delta(k,D)\to1$ as $k\to\infty$, uniformly in $D$. The lower bound holds for each configuration: if $s$ has a representation \eqref{rep} of budget $D$, not necessarily the least one, then
+\begin{equation}\label{pointwise}
+ 2-\SD(R;s)\ \ge\ \frac1{(k+1)D}\left(1-C\sqrt{\frac{\log(2k+2)}{k+1}}\right).
+\end{equation}
+\end{thm}
+
+\begin{thm}\label{explicit}
+For all integers $k,D\ge1$,
+\[
+ \frac1{24(k+1)D+5}\ \le\ \delta(k,D)\ \le\ \frac1{(k+1)D+2}.
+\]
+The lower bound holds for each configuration with a representation of budget $D$.
+\end{thm}
+
+There is no restriction on the size of $E$, on the heights of the slopes, or on the growth of $D$ with $k$. For fixed $k$ the two theorems give the following.
+
+\begin{cor}\label{fixedk}
+For every $k\ge1$,
+\[
+ \frac1{24(k+1)}\le\liminf_{D\to\infty}D\,\delta(k,D)\le\limsup_{D\to\infty}D\,\delta(k,D)\le\frac1{k+1},
+\]
+and both limits, multiplied by $k+1$, tend to $1$ as $k\to\infty$.
+\end{cor}
+
+We do not discuss whether $D\,\delta(k,D)$ converges for a fixed $k$, and we do not determine the size of the error in Theorem~\ref{sharp}. The upper bound in Theorem~\ref{explicit} shows that $1-kD\,\delta(k,D)>1/(k+1)$, so the error cannot be made smaller than $1/(k+1)$.
+
+\paragraph{Earlier work.}
+Tao introduced the problem and proved $c_kD^{-(k+1)}\le2-\SD(R;s)\le C_kD^{-1}\log(2+D)$ for complexity $D$, with order $1/D$ when $k=0$ \cite[Thm.~1.3]{Tao}. Vaseghi \cite{Vaseghi}, Astra \cite{Astra} and Li \cite{Li} proved the order $1/D$ for each fixed $k$. For the dependence on $k$, Li showed $\delta(k,D)\le2/(kD+1)$, and proved the matching order $1/(kD)$ for the outputs $s=1+\sum_ir_i^D$ \cite[Thm.~8]{Li}. The order of $\delta(k,D)$ itself is due to Astra \cite[(17)]{Astra}:
+\begin{equation}\label{astra}
+ \frac1{360(k+1)D+5}\le\delta(k,D)\le\frac2{kD+1},
+\end{equation}
+where the lower bound holds for every configuration, over every field. So the order $1/(kD)$ is not new here. What we add is the constant. The proof of the lower bound in Theorem~\ref{explicit} in Section~\ref{explicitsec} is a refinement of Astra's, and the examples in Section~\ref{rowsec} use lattice squares as in \cite[\S9]{Astra}, but in a frame which moves with the slopes. We know of no earlier result on the leading constant for many slopes.
+
+Two companion papers treat few slopes. For no extra slope and $s=a/b$ in lowest terms, $(2-\SD)\log\max(|a|,|b|,|a-b|)\to\frac12\log\frac43$ \cite{Three}. For each fixed finite list of slopes, $(2-\SD)\log\max(|a|,|b|)$ tends to an explicit constant \cite[Thm.~12]{Four}; the proof of that statement is in Lean only. Here, in contrast, the slopes are chosen to make $\SD$ as large as possible.
+
+\paragraph{Why the constant is one.}
+In suitable coordinates the output is a row whose entries are sums of products of $(k+1)D$ determinants of input rows. If the inputs have height $H$, each determinant has size up to $H^2$ and the output has height up to about $H^{2(k+1)D}$. A square of side $H^{2(k+1)D}$ then gives $2-\SD\approx2/(2(k+1)D)$. In the other direction, a deficit $\delta$ means that the mutual information between $y$ and each $x+r_iy$ is at most $\delta\log N$. Multiplying by all the letters $1,r_1,\dots,r_k$ once costs the sum of these $k+1$ informations, and a polynomial of degree $D$ requires $D$ such steps. The work lies in showing that nothing else contributes to the leading order, although the polynomials have up to $(2k+2)^D$ terms.
+
+\paragraph{Other fields.}
+The proofs of the two lower bounds do not use that the slopes are rational. They hold for slopes and pairs in any field, with coefficients taken in the image of $\Z$ (Theorems~\ref{entropy} and~\ref{maps}). A configuration over $\Q$ is also one over any field of characteristic zero, with the same complexity. Therefore Theorems~\ref{sharp} and~\ref{explicit} remain true if $\Q$ is replaced throughout by a field of characteristic zero. For Theorem~\ref{sharp} this remark is not covered by the Lean proof.
+
+\begin{proof}[Deduction of Theorem~\ref{sharp} from \eqref{pointwise} and Theorem~\ref{explicit}]
+The upper bound in Theorem~\ref{explicit} gives $kD\,\delta(k,D)<1$. For the lower bound put $u=C\sqrt{\log(2k+2)/(k+1)}$. If $u\ge1$ use $\delta\ge0$. Otherwise \eqref{pointwise} gives $kD\,\delta(k,D)\ge\frac{k}{k+1}(1-u)\ge1-u-\frac1{k+1}$. Finally $\log(2k+2)/(k+1)\le\log(2k)/k$, with equality at $k=1$, and $1/(k+1)\le\sqrt{\log(2k)/k}$. Increase $C$ by one.
+\end{proof}
+
+\section{Examples from a moving frame}\label{rowsec}
+
+A \emph{row} is a nonzero vector $(u,v)\in\Q^2$, acting by $(x,y)\mapsto ux+vy$. Rows matter only up to a nonzero factor. The \emph{height} of a row is $\max(|u|,|v|)$ for the primitive integral vector proportional to it. An invertible linear change of the variables $x,y$ transforms all rows and does not change the sizes of the projections of a set. Three distinct rows can be moved in this way, and by scaling, to the slopes $0,1,\infty$ in that order. The complexity of a further row is always measured after this normalization.
+
+\begin{prop}\label{height}
+Let $k,D\ge1$ and $S=2(k+1)D+3$. Let $A,B,C,X_1,\dots,X_k$ be distinct rational rows of height at most $H$. Normalize $A,B,C$ to $0,1,\infty$. If an output has a representation of budget $D$ in this frame, then its height before normalization is $O_{k,D}(H^S)$.
+
+The power $S$ is best possible. For all large integers $t$ there are such rows with $H=O_k(t)$ and an output of complexity exactly $D$, different from all inputs, whose primitive integral row has second coordinate at least $t^S/c$, where $c\ge1$ is an integer depending only on $k$ and $D$.
+\end{prop}
+
+\begin{proof}
+Take primitive integral representatives and write $[U,V]$ for the determinant of two rows. Put
+\[
+ a=[A,B],\quad b=[B,C],\quad p_i=[A,X_i],\quad q_i=[X_i,C].
+\]
+These are nonzero integers of size at most $2H^2$. Cramer's rule gives $[A,C]B=bA+aC$ and $[A,C]X_i=q_iA+p_iC$. In the coordinates $x'=bA$, $y'=aC$, that is, with $x'$ and $y'$ the values of these two rows, the rows $A,B,C$ have slopes $0,1,\infty$, and $X_i$ has slope
+\[
+ r_i=\frac{bp_i}{aq_i}.
+\]
+An output of slope $s=P(\bfr)/Q(\bfr)$ is proportional to $bQ(\bfr)A+aP(\bfr)C$. Multiply by $W=a^D\prod_iq_i^D$. For a monomial of degree $|\alpha|\le D$,
+\[
+ W\bfr^\alpha=a^{D-|\alpha|}b^{|\alpha|}\prod_ip_i^{\alpha_i}q_i^{D-\alpha_i}
+\]
+is an integer and a product of $(k+1)D$ determinants. Hence $bWQ(\bfr)A+aWP(\bfr)C$ is an integral row of size $O_{k,D}(H^{2(k+1)D}\cdot H^2\cdot H)$. Passing to a primitive row can only make it smaller.
+
+\smallskip
+\noindent\textbf{The family.} For the second part put $j_i=i+1$ and
+\[
+ A=(t,1),\quad B=(t,t+1),\quad C=(-1,t),\quad X_i=(t+j_i,t+1)\qquad(1\le i\le k).
+\]
+Then $a=t^2$, $b=t^2+t+1$, $p_i=t^2-j_i$ and $q_i=b+j_it$. For $t\ge k+3$ the slopes $r_i=bp_i/(aq_i)$ satisfy $1>r_1>\dots>r_k>0$. Let
+\[
+ F=1+\sum_ir_i^D=\frac{W+V}{W},\qquad V=b^D\sum_ip_i^D\prod_{l\ne i}q_l^D,
+\]
+and take the output $s=1+1/F=(2W+V)/(W+V)$. It has the representation $(2+\sum r_i^D)/(1+\sum r_i^D)$ of budget $D$, and $s>1$, so it is not an input. An integral row for it is
+\begin{equation}\label{G}
+ G=b(W+V)A+a(2W+V)C .
+\end{equation}
+Its second coordinate $b(W+V)+a(2W+V)t$ is at least $t^S$, since $V>0$ and $W\ge t^{2(k+1)D}$.
+
+\smallskip
+\noindent\textbf{No common factor.} Regard the two coordinates of $G$ as polynomials in $t$. We claim that they have no common complex zero. Suppose $t$ is one.
+
+If $t\ne0$, $b\ne0$ and $t^2+1\ne0$, then $A$ and $C$ are independent, because $[A,C]=t^2+1$. So $W+V=2W+V=0$ and $W=V=0$. Then some $q_i$ is zero, and only one, since $q_i-q_l=(j_i-j_l)t$. If also $p_i=0$, then $t^2=j_i$ and $q_i=(j_i+1)(t+1)=0$, so $t=-1$ and $j_i=1$, which is excluded. Thus exactly one summand of $V$ is nonzero, a contradiction.
+
+If $t=0$, then $a=W=0$, $b=q_i=1$ and $G=VA$ with $V=(-1)^D\sum_ij_i^D\ne0$. If $b=0$, then $V=0$ and $W\ne0$, since $a\ne0$ and $q_i=j_it\neq0$, and $G=2aWC\ne0$. If $t^2=-1$, then $C=tA$, $a=-1$, $b=t$, $q_i=(1+j_i)t$ and all $r_i=1$. So $W\ne0$, $V=kW$ and $G=t(k+1)WA-(k+2)WtA=-tWA\ne0$.
+
+By B\'ezout's identity in $\Q[t]$ there is a positive integer $c$ which, for every integer $t$, is a multiple of the greatest common divisor of the two coordinates of $G$. So the primitive row has second coordinate at least $t^S/c$.
+
+\smallskip
+\noindent\textbf{Exact complexity.} If $D>1$ and the output had a representation of budget $D-1$, the first part would bound its height by $O_{k,D}(t^{S-2(k+1)})$. This is false for large $t$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{explicit}]
+Let $L$ be a large integer, $t=cL$ and $M=L^S$, and consider the family above on the square $E=\{0,\dots,M-1\}^2$. Let $(u,v)$ be the primitive output row, so $|v|\ge t^S/c\ge M$. If $ux+vy=ux'+vy'$ for two points of $E$, then $v$ divides $x-x'$, so $x=x'$ and $y=y'$. Hence the output takes $M^2$ values. Each input row $(u',v')$ satisfies $|u'|+|v'|\le3t$, so it takes at most $3t(M-1)+1\le3tM$ values. In the normalized frame we get
+\[
+ 2S\log L\le\SD(R;s)\,\bigl((S+1)\log L+\log 3c\bigr).
+\]
+As $L\to\infty$ this gives $\delta(k,D)\le2-\frac{2S}{S+1}=\frac2{S+1}=\frac1{(k+1)D+2}$.
+\end{proof}
+
+For example, $k=D=1$ and $t=10$ give $r_1=5439/6550$ and $s=18539/11989$. The primitive output row is $(11453890,19869779)$. On a square of side $29$ the inputs $A,B,C,X_1$ take $309$, $499$, $309$ and $535$ values, and the output takes $841$.
+
+\section{Entropy of combined copies}\label{calc}
+
+Fix a field $F$, elements $\rho_1=1,\rho_2,\dots,\rho_n$ of $F$, which we call \emph{letters}, and an integer $D\ge1$. Put
+\[
+ K=nD .
+\]
+In the application $n=k+1$ and $\rho_{i+1}=r_i$. Let $p,q\in F$ be the values at $(\rho_2,\dots,\rho_n)$ of two integer polynomials of budget $D$, and suppose that $p,q\ne0$. Put $s=p/q$. A \emph{word} of length $m$ is an element $w\in\{1,\dots,n\}^m$, and $\rho_w$ is the product of its letters. The empty word has $\rho_w=1$.
+
+All random variables have finite support, and logarithms are natural. A \emph{pair} $P=(X,Y;Z)$ consists of random vectors $X,Y$ in a finite-dimensional vector space over $F$ and a further random variable $Z$, its \emph{label}. Independent copies of a pair are independent as triples, so they have independent labels. We write $h$ for the entropy conditional on the labels of all copies that occur. For instance, $h(X+Y')=H(X+Y'\mid Z,Z')$ if $(X',Y';Z')$ is an independent copy of $(X,Y;Z)$. A pair is \emph{symmetric} if there is a permutation $\phi$ of the values of the label such that $(-X,-Y;\phi(Z))$ has the same law as $(X,Y;Z)$. Then $h$ does not change if some of the independent copies in an expression are replaced by their negatives.
+
+For a pair $P$ write $J=J(P)=h(X,Y)$ and
+\begin{align*}
+ \iota(P)&=\frac1n\sum_{i=1}^n\bigl(h(Y)+h(X+\rho_iY)-J\bigr),&
+ c(P)&=2h(X+Y')-J,\\
+ e(P)&=h(X+X')+h(Y+Y')-J,&
+ L(P)&=h(X+sY)-\tfrac12J .
+\end{align*}
+The $i$th term of $\iota$ is the mutual information of $Y$ and $X+\rho_iY$ given $Z$. We regard $\iota$ as the main cost and
+\[
+ \Gamma(P)=c(P)+e(P)+J/K
+\]
+as an auxiliary cost, and put $\Phi_t(P)=\iota(P)+t\,\Gamma(P)$ for $t>0$. Adding an independent variable does not decrease $h$, and $J\le h(X)+h(Y)$. Therefore all these costs are nonnegative, and
+\begin{gather}
+ |h(X)-h(Y)|\le c(P),\qquad 2h(Y)-c(P)\le J\le 2h(Y)+c(P),\label{marg}\\
+ h(Y+Y')-h(Y)\le e(P),\label{doub}\\
+ L(P)\le\tfrac12J\le\frac{K}{2t}\Phi_t(P).\label{cap}
+\end{gather}
+
+\begin{lem}\label{split}
+Let $P_1,\dots,P_M$ be independent copies of $P$ and let $c_1,\dots,c_M\in F$ with $c_1=1$. Let $P_c=\sum_jc_jP_j$ with label $(Z_1,\dots,Z_M)$, and let $P_*=(P_2,\dots,P_M)$, a pair of vectors $(X_2,\dots,X_M)$, $(Y_2,\dots,Y_M)$, with label $(Z_1,\dots,Z_M,P_c)$. Put $G=J(P_c)-J(P)$. Then $G\ge0$ and, for all $t>0$,
+\begin{gather*}
+ \Phi_t(P_c)+\Phi_t(P_*)\le M\,\Phi_t(P),\\
+ L(P_*)\ge(M-1)L(P)-\tfrac12G,\qquad L(P_c)\ge L(P)-\tfrac12G .
+\end{gather*}
+If $P$ is symmetric, so are $P_c$ and $P_*$.
+\end{lem}
+
+\begin{proof}
+Let $\lambda$ be a linear form in $X,Y$, and let $\Lambda_j=\lambda(P_j)$. The variables $\sum_jc_j\Lambda_j=\lambda(P_c),\Lambda_2,\dots,\Lambda_M$ determine $\Lambda_1$ and conversely. Hence
+\[
+ M\,h(\lambda(P))=h(\lambda(P_c))+h\bigl(\Lambda_2,\dots,\Lambda_M\mid\lambda(P_c)\bigr)\ge h(\lambda(P_c))+h(\lambda(P_*)),
+\]
+because $\lambda(P_c)$ is a function of $P_c$. The same holds for linear forms in two independent copies of $P$, such as $X+Y'$: use $M$ copies of the couple of pairs, with the same coefficients. For the full pair, $\lambda=\mathrm{id}$, there is equality, so $MJ(P)=J(P_c)+J(P_*)$. The three costs are positive combinations of such entropies minus multiples of $J$, except for $J/K$ itself, and the first claim follows.
+
+Next, $G=h(P_c)-h(P_c\mid P_2,\dots,P_M)$ is the mutual information of $P_c$ and $(P_2,\dots,P_M)$ given the labels. So $G\ge0$, and learning $P_c$ decreases the entropy of $(X_j+sY_j)_{j\ge2}$ by at most $G$. This gives
+\[
+ L(P_*)\ge(M-1)h(X+sY)-G-\tfrac12\bigl(MJ(P)-J(P_c)\bigr)=(M-1)L(P)-\tfrac12G .
+\]
+Since $h(X_c+sY_c)\ge h(X+sY)$, also $L(P_c)\ge L(P)-\frac12G$. Finally apply $\phi$ to all the $Z_j$, and change the sign of the value of $P_c$ in the label of $P_*$.
+\end{proof}
+
+For a pair $P$ and integers $j,u\ge0$ take independent copies $P_{w,l}$ of $P$, indexed by the words $w$ of length $j$ and by $1\le l\le2^u$, and put
+\[
+ P_{j,u}=\sum_{w,l}\rho_wP_{w,l},\qquad P_{j,u}=(X_{j,u},Y_{j,u}).
+\]
+This is a combination as in Lemma~\ref{split} with $n^j2^u$ copies, and one of its coefficients is $1$. The pair $P_{j,u+1}$ is the sum of two independent copies of $P_{j,u}$, and $P_{j+1,u}=\sum_i\rho_iP^{(i)}$ for independent copies $P^{(1)},\dots,P^{(n)}$ of $P_{j,u}$.
+
+\begin{lem}\label{list}
+For independent copies $P_1,\dots,P_n$ of a pair $P$,
+\[
+ h\Bigl(\sum_i\rho_iY_i\Bigr)\le h(X_1+\dots+X_n)+n\,\iota(P).
+\]
+\end{lem}
+
+\begin{proof}
+The variables $X_1+\rho_1Y_1,\dots,X_n+\rho_nY_n$ and $X_1+\dots+X_n$ determine $T=\sum_i\rho_iY_i$. If $Y_1,\dots,Y_n$ are given, they also determine all $X_i$. Therefore their joint entropy is at least $h(T)+n\,h(X\mid Y)$, and at most $h(X_1+\dots+X_n)+\sum_ih(X+\rho_iY)$. Now $h(X\mid Y)=J-h(Y)$.
+\end{proof}
+
+\begin{lem}\label{outlem}
+For independent copies $Y,Y'$, one has $L(P)\le\frac12c(P)+h(pY-qY')-h(Y)$.
+\end{lem}
+
+\begin{proof}
+Since $q(X+Y')+(pY-qY')=q(X+sY)$, the variables $X+Y'$ and $pY-qY'$ determine $X+sY$. If $X,Y$ are given, they still determine $Y'$. So $h(X+sY)+h(Y)\le h(X+Y')+h(pY-qY')$, and $h(X+Y')=\frac12(c(P)+J)$.
+\end{proof}
+
+\section{Factoring two polynomials at once}\label{factorsec}
+
+The next lemma writes $p$ and $q$ as $v$th powers of commuting matrices whose entries only involve words of length about $D/v$. Matrices of this kind are standard in the theory of generalized Clifford algebras \cite{BHS,Childs}. We need control of the number of terms in a row, so we give the construction.
+
+\begin{lem}\label{roots}
+Let $v,m\ge1$ with $vm\ge D$. There are $d\ge1$ and commuting matrices $A,B\in F^{d\times d}$ with $A^v=pI$ and $B^v=qI$ such that every row of $A$ and every row of $B$ is a sum of at most $v(2n)^D$ terms $\pm\rho_w\eps_j$, where $w$ is a word of length $m$ and $\eps_j$ is a unit row vector.
+\end{lem}
+
+\begin{proof}
+Each monomial of degree at most $D$ in the letters is $\rho_w$ for a word $w$ of length $D$ with increasing entries, since $\rho_1=1$. There are at most $n^D$ of these. Writing an integer coefficient as a sum of at most $2^D$ signs, padding with $\rho_1$ to length $vm$, and cutting into $v$ words of length $m$, we obtain
+\[
+ p=\sum_{a=1}^{N}\prod_{z\in\Z/v}f_{a,z},\qquad N\le(2n)^D,
+\]
+where each $f_{a,z}$ is plus or minus the value of a word of length $m$.
+
+Let $\zeta$ be a primitive $v$th root of unity in $\mathbb C$ and $F_\zeta=F\otimes\Z[\zeta]$. On the free $F_\zeta$-module with basis $e_z$, $z\in(\Z/v)^N$, define $F_\zeta$-linear maps
+\[
+ A_ae_z=\zeta^{z_1+\dots+z_{a-1}}f_{a,z_a}\,e_{z+\delta_a},
+\]
+where $\delta_a$ is the $a$th unit vector and $z_1,\dots,z_{a-1}$ are represented by integers. Going once around the $a$th cycle gives $A_a^v=\prod_zf_{a,z}$. For $a<b$ the map $A_a$ raises $z_a$ by one and so $A_bA_a=\zeta A_aA_b$. If $yx=\zeta xy$ then $(x+y)^v=x^v+y^v$, because the Gaussian binomial coefficients $\binom vj_\zeta$ vanish for $0<j<v$. Apply this with $x=A_1$ and $y=A_2+\dots+A_N$, and continue. The sum $A=\sum_aA_a$ satisfies $A^v=\sum_aA_a^v=p$. In the same way we get $B$ for $q$ on the module with basis indexed by $(\Z/v)^{N'}$. Let $A$ act on the first factor and $B$ on the second factor of the tensor product of the two modules over $F_\zeta$. Then they commute.
+
+It remains to pass from $F_\zeta$ to $F$. We claim that the group $\Z[\zeta]$ has a basis in which multiplication by each power of $\zeta$ is a matrix with entries $0,1,-1$. If $v$ is a power of a prime $\mathfrak p$, take $1,\zeta,\dots,\zeta^{\varphi(v)-1}$. With $g=v/\mathfrak p$ we have $\sum_{i=0}^{\mathfrak p-1}\zeta^{ig}=0$, so a power $\zeta^{\varphi(v)+i}$ with $0\le i<g$ equals $-\sum_{l=0}^{\mathfrak p-2}\zeta^{lg+i}$. In general $\Z[\zeta]$ is the tensor product of the rings for the prime powers in $v$, and we take the product basis and Kronecker products of matrices. With this basis the maps $A,B$ become matrices over $F$. In a fixed row, each $a$ contributes at most $\varphi(v)\le v$ entries, all of the form $\pm f_{a,z}$.
+\end{proof}
+
+\begin{lem}\label{block}
+Let $v,m\ge1$ with $vm\ge D$, let $\ell=2v(2n)^D$, and let $b$ be an integer with $2^b\ge\ell^3$. For every symmetric pair $P$,
+\[
+ L(P)\le\tfrac12c(P)+v\bigl(h(Y_{m,b})-h(Y)\bigr)+v\bigl(h(Y_{0,b})-h(Y)\bigr).
+\]
+\end{lem}
+
+\begin{proof}
+Take $A,B$ from Lemma~\ref{roots}. They are invertible since $p,q\ne0$. Let $U$ be the column of $d$ independent copies of $Y$, and $U'$ an independent copy of $U$. For independent $V_1,V_2,V_3$ one has the Ruzsa triangle inequality
+\[
+ h(V_1-V_3)+h(V_2)\le h(V_1-V_2)+h(V_2-V_3)
+\]
+\cite[Thm.~1.10]{TaoEntropy}. The matrices $A^{v-i}B^i$, $0\le i\le v$, are invertible, so all $A^{v-i}B^iU$ have entropy $h(U)=d\,h(Y)$. The triangle inequality along this chain gives
+\begin{align*}
+ h(A^vU-B^vU')-h(U)&\le\sum_{i=0}^{v-1}\bigl(h(A^{v-i}B^iU-A^{v-i-1}B^{i+1}U')-h(U)\bigr)\\
+ &=v\bigl(h(AU-BU')-h(U)\bigr),
+\end{align*}
+where we took out the invertible factor $A^{v-i-1}B^i$. The left side is $d\,(h(pY-qY')-h(Y))$. By subadditivity over the $d$ rows, there is a row, that is, a variable
+\[
+ T=\sum_{i=1}^{\ell'}\pm\rho_{w_i}Y_{\kappa(i)},\qquad\ell'\le\ell,
+\]
+with words $w_i$ of length $m$ and independent copies $Y_1,Y_2,\dots$ of $Y$, possibly with repeated indices $\kappa(i)$, such that
+\[
+ h(pY-qY')-h(Y)\le v\,(h(T)-h(Y)).
+\]
+
+To treat the repetitions, let $S_i$, $1\le i\le\ell'$, be sums of $\ell^2$ new independent copies of $Y$ each. Let $O_i=\rho_{w_i}S_i\pm\rho_{w_i}Y_{\kappa(i)}$ and $S=\sum_i\rho_{w_i}S_i$, so that $\sum_iO_i=S+T$. Given all $Y_1,Y_2,\dots$, the $O_i$ are independent. So the information of $(O_i)_i$ about $Y_1,Y_2,\dots$ is at most the sum of the separate informations, and the $i$th of these is at most $h(S_i\pm Y_{\kappa(i)})-h(S_i)$ by data processing. Put
+\[
+ \Delta_j=h(Y_1+\dots+Y_{j+1})-h(Y_1+\dots+Y_j).
+\]
+By symmetry the $i$th information is at most $\Delta_{\ell^2}$, and hence
+\[
+ h(T)\le h(S+T)\le h(S)+\ell\,\Delta_{\ell^2} .
+\]
+The variable $S$ contains at most $\ell\cdot\ell^2\le2^b$ copies for each word, so $h(S)\le h(Y_{m,b})$. The increment $\Delta_j$ is the information of $Y_1+\dots+Y_{j+1}$ about $Y_{j+1}$. A further independent summand cannot increase it, so $\Delta_1\ge\Delta_2\ge\cdots$. Since $\ell^2+1\le2^b$, we get $\ell^2\Delta_{\ell^2}\le\sum_{j\le\ell^2}\Delta_j\le h(Y_{0,b})-h(Y)$ and so $\ell\,\Delta_{\ell^2}\le h(Y_{0,b})-h(Y)$. Lemma~\ref{outlem} completes the proof.
+\end{proof}
+
+\section{The main inequality}\label{mainsec}
+
+\begin{prop}\label{key}
+There is an absolute constant $A_0$ such that the following holds. Let $n\ge2$, let $D$, $K=nD$, the letters and $s=p/q$ be as in Section~\ref{calc}, and put $x=\log(2n)/n$. For every symmetric pair $P$ and all $t$ with $A_0x\le t\le1$,
+\[
+ \Bigl(1-\frac{A_0x}t\Bigr)L(P)\le K\,\Phi_t(P).
+\]
+\end{prop}
+
+The idea is as follows. By Lemma~\ref{block}, $L(P)$ is bounded in terms of the growth of $h(Y)$ under $b$ doublings and $m$ multiplications by the list of letters. If each multiplication costs $n\Phi_t(P)$, then the total for the $v$ factors is $vmn\Phi_t(P)\approx K\Phi_t(P)$. Two things have to be controlled. The costs of the combined pairs $P_{j,u}$ must not exceed those of $P$, and the $vb\approx vD\log(2n)$ doublings must be cheap. For the first we take $P$ almost extremal, and Lemma~\ref{split} then bounds the costs of all combinations. For the second we also choose the parameter $t$ almost extremal. This keeps the auxiliary cost $\Gamma$ small.
+
+\begin{proof}
+For $0<t\le1$ let
+\[
+ y(t)=\sup_P\Bigl(1-\frac{K\Phi_t(P)}{L(P)}\Bigr)
+\]
+over all symmetric pairs with $L(P)>0$, in vector spaces of any finite dimension, and set $y(t)=0$ if this is negative or there is no such pair. By \eqref{cap}, $K\Phi_t(P)/L(P)\ge2t$, so $0\le y(t)<1$. Since $\Phi_t$ increases with $t$, the function $y$ is non-increasing. By definition,
+\begin{equation}\label{defy}
+ (1-y(t))\,L(P)\le K\Phi_t(P)
+\end{equation}
+for every symmetric $P$; this is trivial if $L(P)\le0$. It suffices to show that $y(t)\le A_0x/t$ for all $0<t\le1$.
+
+Suppose this fails for some $t$, with $A_0$ to be chosen. Then $Y^*=\sup_{0<t\le1}t\,y(t)$ satisfies $A_0x<Y^*\le1$. Fix $t$ with $t\,y(t)\ge\frac12Y^*$, and write $y=y(t)$. Then
+\begin{equation}\label{choice}
+ y(t/2)\le\frac{2Y^*}t\le4y,\qquad \frac xt<\frac{2y}{A_0},\qquad t>\tfrac12A_0x .
+\end{equation}
+
+\smallskip
+\noindent\textbf{Parameters.} Let $\eta=1/50$. If $\eta yD<1$ let $m=1$ and $v=D$. Otherwise let $m=\lfloor\eta yD\rfloor$ and $v=\lceil D/m\rceil$. In both cases
+\begin{equation}\label{par}
+ D\le vm\le(1+\eta y)D,\qquad m-1\le\eta yD,\qquad v\le\min\Bigl(D,\frac3{\eta y}\Bigr).
+\end{equation}
+Let $\ell=2v(2n)^D$ and $b=\lceil3\log_2\ell\rceil$. As $2v\le2D\le2^D$, we have $\ell\le(4n)^D$. Since $\log_2(4n)\le\frac32\log_2(2n)$ for $n\ge2$, it follows that $b\le5D\log_2(2n)\le8D\log(2n)$. Let $i_0=\lceil\log_2n\rceil\le b$ and $T_0=n^m2^{b+i_0}$. Choose a symmetric pair $P$ with $L(P)>0$ and
+\begin{equation}\label{near}
+ K\Phi_t(P)\le(1-y)\Bigl(1+\frac{\eta y}{T_0}\Bigr)L(P).
+\end{equation}
+Here $\Phi_t(P)>0$ by \eqref{cap}. All statements below are homogeneous in the entropies, and we measure entropy in units of $\Phi_t(P)$. So from now on $\Phi_t(P)=1$, and \eqref{near} gives
+\begin{equation}\label{Lbig}
+ L(P)\ge\frac{K}{(1-y)(1+\eta y)}\ge K(1+y-2\eta y).
+\end{equation}
+
+\smallskip
+\noindent\textbf{Costs of combinations.} Let $P_c$ be a combination as in Lemma~\ref{split} with $M\le T_0$ copies, and $G=J(P_c)-J(P)$. We claim that
+\begin{equation}\label{fine}
+ \Phi_t(P_c)\le1+\eta y+\frac G{2K},\qquad
+ \Gamma(P_c)\le\frac2t\Bigl(6y+\frac GK\Bigr).
+\end{equation}
+For the first inequality apply \eqref{defy} to $P_*$. By Lemma~\ref{split} and \eqref{near},
+\[
+ \Phi_t(P_*)\ge\frac{1-y}K\Bigl((M-1)L(P)-\frac G2\Bigr)\ge\frac{M-1}{1+\eta y/T_0}-\frac G{2K}\ge M-1-\eta y-\frac G{2K},
+\]
+and $\Phi_t(P_c)\le M-\Phi_t(P_*)$. For the second, apply \eqref{defy} to $P_c$ with $t/2$ in place of $t$. By Lemma~\ref{split}, \eqref{Lbig} and \eqref{choice},
+\[
+ \Phi_{t/2}(P_c)\ge\frac{1-y(t/2)}K\Bigl(L(P)-\frac G2\Bigr)\ge(1-4y)-\eta y-\frac G{2K},
+\]
+where we used $L(P)/K\ge1-\eta y$ and $0<1-y(t/2)\le1$; if $4y>1$ the bound for the first term is trivial. Now $\frac t2\Gamma(P_c)=\Phi_t(P_c)-\Phi_{t/2}(P_c)\le4y+2\eta y+G/K$.
+
+Put $B=14y/t$. For $P_c=P$ we have $G=0$ and $\Gamma(P)\le B$. Let $W=h(Y_c)-h(Y)$. By \eqref{marg}, $G\le2W+c(P_c)+c(P)$, and by \eqref{fine}, $c(P_c)\le\Gamma(P_c)\le B+2G/(tK)$. We have $tK\ge tn\ge\frac12A_0\log(2n)\ge4$, if $A_0\ge6$. Hence $G\le2W+2B+\frac12G$, that is,
+\begin{equation}\label{GW}
+ G\le4W+4B .
+\end{equation}
+
+\smallskip
+\noindent\textbf{Small quantities.} We use $x/t<2y/A_0$ from \eqref{choice} and $nx=\log(2n)$, $Kx=D\log(2n)$. First, $bB\le112\,y\,Kx/t\le224\,y^2K/A_0$. With $v\le3/(\eta y)$ this gives $vbB\le672\,yK/(\eta A_0)$. Second, $(i_0+1)B\le3\log(2n)\cdot14y/t=42\,y\,nx/t\le84\,y^2n/A_0$. So for $A_0=2\cdot10^6$,
+\begin{equation}\label{small}
+ B\le bB\le vbB\le\eta yK,\qquad(i_0+1)B\le\eta yn .
+\end{equation}
+
+\smallskip
+\noindent\textbf{Growth.} Write $W_{j,u}=h(Y_{j,u})-h(Y)$ for the pairs $P_{j,u}$ of Section~\ref{calc}. Consider the indices
+\[
+ (0,u),\ 0\le u\le b+i_0,\qquad\text{and}\qquad(j,u),\ 1\le j\le m-1,\ b\le u\le b+i_0,
+\]
+ordered lexicographically. All these pairs are combinations of at most $T_0$ copies. We claim that for these indices $W_{j,u}\le4\eta yK$. Whenever this holds, \eqref{GW} and \eqref{small} give $G\le20\eta yK\le yK$ for $P_{j,u}$, and \eqref{fine} gives
+\begin{equation}\label{good}
+ \Phi_t(P_{j,u})\le1+11\eta y,\qquad\Gamma(P_{j,u})\le B .
+\end{equation}
+If \eqref{good} holds for $(j,u)$ then $W_{j,u+1}\le W_{j,u}+B$ by \eqref{doub}. If \eqref{good} holds for $(j,b),\dots,(j,b+i_0)$, then
+\begin{equation}\label{step}
+ W_{j+1,b}\le W_{j,b}+n(1+12\eta y).
+\end{equation}
+Indeed $n\le2^{i_0}$, so Lemma~\ref{list} for $P_{j,b}$ gives
+\begin{align*}
+ h(Y_{j+1,b})&\le h(X_{j,b+i_0})+n\,\iota(P_{j,b})\\
+ &\le h(Y_{j,b+i_0})+c(P_{j,b+i_0})+n\,\Phi_t(P_{j,b})\\
+ &\le h(Y_{j,b})+(i_0+1)B+n(1+11\eta y),
+\end{align*}
+and we use \eqref{small}. Now the claim follows by induction in the given order. As long as it holds for the preceding indices, we have $W_{0,u}\le uB\le2bB\le2\eta yK$ and, for $1\le j\le m-1$,
+\[
+ W_{j,u}\le bB+j\,n(1+12\eta y)+i_0B\le2\eta yK+\tfrac54(m-1)n\le4\eta yK
+\]
+by \eqref{par} and \eqref{small}. Finally \eqref{step} with $j=m-1$ gives
+\[
+ W_{0,b}\le bB,\qquad W_{m,b}\le bB+mn(1+12\eta y).
+\]
+
+\smallskip
+\noindent\textbf{Conclusion.} By Lemma~\ref{block}, \eqref{small} and \eqref{par},
+\begin{align*}
+ L(P)&\le\tfrac12B+2vbB+vmn(1+12\eta y)\\
+ &\le3\eta yK+(1+\eta y)(1+12\eta y)K\le K(1+17\eta y).
+\end{align*}
+With \eqref{Lbig} this gives $y\le19\eta y<y$, a contradiction.
+\end{proof}
+
+\section{Proof of the sharp lower bound}\label{sharpsec}
+
+\begin{thm}\label{entropy}
+There is an absolute constant $C$ with the following property. Let $F$ be a field, $k\ge0$, $n=k+1$, $r_1,\dots,r_k\in F$, and let $s=P(\bfr)/Q(\bfr)$, $Q(\bfr)\neq0$, for integer polynomials $P,Q$ of budget $D\ge1$. If $X,Y$ are random elements of $F$ with finite support such that $X$, $Y$, $X+Y$ and all $X+r_iY$ have entropy at most $N$, then
+\[
+ H(X+sY)\le\left(2-\frac1{nD}\Bigl(1-C\sqrt{\tfrac{\log(2n)}n}\Bigr)\right)N .
+\]
+\end{thm}
+
+\begin{proof}
+Let $K=nD$ and $x=\log(2n)/n$. Define $\theta$ by $H(X+sY)=(2-\theta/K)N$. We may assume $N>0$. Since $H(X+sY)\le H(X)+H(Y)\le2N$, we have $\theta\ge0$, and we must show $\theta\ge1-C\sqrt x$. This is clear if $\theta\ge1$, and for $n=1$ if $C\ge2$. If $P(\bfr)=0$, then $H(X+sY)=H(X)\le N$ and $\theta\ge K\ge1$. So let $n\ge2$, $P(\bfr)\ne0$ and $\theta<1$. Put
+\[
+ d=N/K,\qquad J_0=H(X,Y)\ge H(X+sY)=2N-\theta d .
+\]
+It follows that $H(X\mid Y)$ and $H(Y\mid X)$ are at least $N-d$.
+
+\smallskip
+\noindent\textbf{Conditioning.} Let $\tilde X$ be a second draw of $X$ given $Y$. That is, $X$ and $\tilde X$ are independent given $Y$, and $(\tilde X,Y)$ has the law of $(X,Y)$. For each value $z$ of $\tilde X$ let $P_z$ be the pair $(\epsilon X,\epsilon Y;\epsilon)$ under the condition $\tilde X=z$, where $\epsilon$ is an independent uniform sign, used as the label. This is a symmetric pair. We apply Proposition~\ref{key} to each $P_z$, with the letters $1,r_1,\dots,r_k$, and average over $z$ with the weights $\Pr(\tilde X=z)$. Denoting averages by a bar, we get
+\begin{equation}\label{avg}
+ \Bigl(1-\frac{A_0x}t\Bigr)\overline L\le K\bigl(\overline\iota+t\,\overline\Gamma\bigr)\qquad(A_0x\le t\le1).
+\end{equation}
+The averaged entropies are conditional on $\tilde X$, for instance $\overline J=H(X,Y\mid\tilde X)$. Independent copies of $P_z$ become copies of $(X,Y)$ which are conditionally independent given one and the same $\tilde X$. Put $(X_1,Y_1),(X_2,Y_2)$ for two such copies.
+
+\smallskip
+\noindent\textbf{The main terms.} Since $X$ and $\tilde X$ are independent given $Y$,
+\[
+ \overline J=H(Y\mid\tilde X)+H(X\mid Y)\ge2N-2d .
+\]
+Because $\overline J-H(Y\mid\tilde X)=H(X\mid Y)$, each term of $\overline\iota$ is at most $N-H(X\mid Y)=N+H(Y)-J_0\le2N-J_0$. So conditioning has not increased the main cost:
+\[
+ \overline\iota\le\theta d .
+\]
+The variable $\tilde X$ has information $J_0-\overline J$ about $(X,Y)$, and at most this about $X+sY$. Hence
+\[
+ \overline L\ge H(X+sY)-(J_0-\overline J)-\tfrac12\overline J\ge(2N-d)-2N+\tfrac12\overline J\ge N-2d .
+\]
+
+\smallskip
+\noindent\textbf{The auxiliary terms.} We bound sums and differences of the conditional copies.
+
+(i) $H(Y_1-Y_2\mid\tilde X)\le N+2d$. The variables $\tilde X+Y_1$ and $\tilde X+Y_2$ have entropy at most $N$ and determine $Y_1-Y_2$. Given $Y_1,Y_2$ they still determine $\tilde X$, and
+\[
+ H(\tilde X\mid Y_1,Y_2)\ge H(\tilde X)+2H(Y\mid X)-2N=2J_0-H(X)-2N\ge N-2d .
+\]
+
+(ii) $H(X_1+Y_2\mid\tilde X)\le N+4d$. We use $X_1+Y_1$ and $Y_1-Y_2$. Given $\tilde X,X_1,Y_2$ they still determine $Y_1$, and $H(Y_1\mid\tilde X,X_1,Y_2)=\overline J-H(X\mid\tilde X)\ge N-2d$.
+
+(iii) $H(X_1-X_2\mid\tilde X)\le N+9d$. Use the Ruzsa triangle inequality through $-Y_3$ for a third copy, (ii), and $H(Y\mid\tilde X)\ge N-d$.
+
+(iv) For independent $U,V$ one has $H(U+V)\le3H(U-V)-H(U)-H(V)$ \cite[(23)]{TaoEntropy}. Given $\tilde X$, the entropies of $X$ and $Y$ are at least $N-d$. Hence $Y_1+Y_2$, $X_1-Y_2$ and $X_1+X_2$ have conditional entropies at most $N+8d$, $N+14d$ and $N+29d$.
+
+In $P_z$ the two copies carry independent signs. So $\overline{h(X+Y')}$ is the mean of the entropies of $X_1+Y_2$ and $X_1-Y_2$ given $\tilde X$, and the same applies to $X+X'$ and $Y+Y'$. This gives
+\[
+ \overline c\le2(N+9d)-\overline J\le20d,\qquad\overline e\le(N+19d)+(N+5d)-\overline J\le26d,
+\]
+and $\overline J/K\le2N/K=2d$. Together, $\overline\Gamma\le48d$.
+
+\smallskip
+\noindent\textbf{Conclusion.} If $A_0\sqrt x\ge1$ there is nothing to prove, provided $C\ge A_0$. Otherwise $t=\sqrt x$ is allowed in \eqref{avg}, and division by $N=Kd$ gives
+\[
+ (1-A_0\sqrt x)\Bigl(1-\frac2K\Bigr)\le\theta+48\sqrt x .
+\]
+Since $2/K\le2/n\le2\sqrt x$, we obtain $\theta\ge1-(A_0+50)\sqrt x$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{pointwise}]
+Let $E\subset\Q^2$ be finite and nonempty, and let $N_0=\max_{r\in R}|\pi_r(E)|$. Choose one point of $E$ for each value of $\pi_s$ and let $(X,Y)$ be uniform on the chosen points. Then $H(X+sY)=\log|\pi_s(E)|$, and the other projections have entropy at most $\log N_0$. Theorem~\ref{entropy} gives \eqref{card} with $\sigma=2-\frac1{nD}(1-C\sqrt{\log(2n)/n})$.
+\end{proof}
+
+\section{An explicit lower bound for all \texorpdfstring{$k$ and $D$}{k and D}}\label{explicitsec}
+
+The constant in Theorem~\ref{sharp} is far too large for small $k$. This section proves the lower bound in Theorem~\ref{explicit}. It refines Astra's proof of \eqref{astra} \cite[\S\S2--7]{Astra}. We keep a loss of entropy which cancels at the end, estimate both polynomials with one array of independent variables, and count words more carefully.
+
+\begin{thm}\label{maps}
+Let $r_1,\dots,r_k$ $(k\ge1)$ be commuting endomorphisms of an abelian group, and let $P,Q$ now denote the values at $(r_1,\dots,r_k)$ of two integer polynomials of budget $D\ge1$. If $X,Y$ have finite support and the entropies of $X$, $Y$, $X+Y$ and all $X+r_iY$ are at most $N$, then
+\[
+ H(QX+PY)\le\left(2-\frac1{24(k+1)D+5}\right)N .
+\]
+The maps $P$ and $Q$ need not be injective.
+\end{thm}
+
+For scalars in a field with $Q\ne0$, division by $Q$ does not change the entropy. As at the end of Section~\ref{sharpsec}, this gives the lower bound in Theorem~\ref{explicit}.
+
+Fix a variable $Z$ with finite support and write $g(a)=H(Z-aZ')-H(Z)$, where $Z'$ is an independent copy. Consider variables with side information $\cY=(Z,\cS)$ and put $h(\cY)=H(Z\mid\cS)$. In sums, all such variables are independent and all side information is retained. Let $b_1=\mathrm{id},b_2,\dots,b_\nu$ be commuting endomorphisms, repetitions allowed, and
+\[
+ \Psi(\cY)=h\Bigl(\sum_ib_i\cY_i\Bigr),\qquad E=\Psi((Z,0))-H(Z),
+\]
+where the $\cY_i$ are independent copies of $\cY$. For a word $w$ let $b_w$ be the product of its letters, and let $\cT_j=\sum_{|w|=j}b_w\cY_w$ with one independent copy for each word of length $j$.
+
+\begin{lem}\label{pot}
+Let $\kappa>1$, $\eps>0$ and $j_0\ge1$. For a suitable finite $\cS$ put $h=h(\cY)$, $\Delta=H(Z)-h$ and $u=h(\cT_{j_0})-h$. Then
+\[
+ 0\le u\le\frac{\kappa^{j_0}-1}{\kappa-1}\bigl(E-(\kappa-1)\Delta+\nu^{j_0}\eps\bigr).
+\]
+\end{lem}
+
+\begin{proof}
+Among all $\cY$ with first component distributed as $Z$, choose one for which $\Psi-\kappa h$ is within $\eps$ of its infimum. The infimum is finite, since $\Psi\ge h$. Comparison with constant side information gives $\Psi(\cY)-h\le E-(\kappa-1)\Delta+\eps$.
+
+Let $\cU=(U,\mathcal C)$ be independent of $\cY$ and let $a$ be an endomorphism commuting with all $b_i$. Put $\cY^*=(Z,(\cS,\mathcal C,U+aZ))$. By the chain rule $h(\cY)-h(\cY^*)=h(\cU+a\cY)-h(\cU)$. Take $\nu$ independent copies, and let $M=\sum_ib_iU_i$ and $V=\sum_ib_iZ_i$. Conditionally on all the side information,
+\begin{align*}
+ \Psi(\cU)+\Psi(\cY)-\Psi(\cU+a\cY)&=H(M,V)-H(M+aV)=H(V\mid M+aV)\\
+ &\ge H(V\mid(U_i+aZ_i)_i)=\Psi(\cY^*).
+\end{align*}
+Since $\cY$ is almost minimal, $\Psi(\cU+a\cY)-\Psi(\cU)\le\Psi(\cY)-\Psi(\cY^*)\le\kappa\bigl(h(\cU+a\cY)-h(\cU)\bigr)+\eps$.
+
+Build $\cT_j$ from the summand with word $(1,\dots,1)$ by adding the other $\nu^j-1$ summands one at a time. As $\Psi(\cT_j)=h(\cT_{j+1})$, the numbers $u_j=h(\cT_j)-h$ satisfy $u_0=0$ and
+\[
+ u_{j+1}\le\kappa u_j+(\nu^j-1)\eps+\Psi(\cY)-h\le\kappa u_j+E-(\kappa-1)\Delta+\nu^j\eps .
+\]
+Sum the geometric series. Clearly $u\ge0$.
+\end{proof}
+
+\begin{lem}\label{use}
+Let $U,V$ be independent copies of $Z$. Expand $QU-PV$ into terms $\alpha_iT_i$, where $\alpha_i$ is a signed monomial and $T_i\in\{U,V\}$. Suppose that among the words of length $j_0$ one can assign to the terms disjoint sets of $n_i\ge1$ words with $b_w=\alpha_i$, and that at least $1+\max n_i$ words have $b_w=\mathrm{id}$. With $\gamma=\sum_i1/n_i$,
+\[
+ H(QU-PV)-H(Z)\le\frac E{\bigl(1+\frac1{1+\gamma}\bigr)^{1/j_0}-1}.
+\]
+\end{lem}
+
+\begin{proof}
+Let $\kappa=(1+\frac1{1+\gamma})^{1/j_0}$ and take $\cY$ from Lemma~\ref{pot}. Let $h_j$ be the entropy of the sum of $j$ independent copies of $\cY$. The increments $h_{j+1}-h_j$ decrease, as in the proof of Lemma~\ref{block}. The words with $b_w=\mathrm{id}$ give $h_{n_i+1}\le h+u$, hence $h_{n_i+1}-h_{n_i}\le u/n_i$.
+
+Let $(U,\cS_U),(V,\cS_V)$ be copies of $\cY$ which are independent of each other and of the array $\cT_{j_0}$. Let $W_i$ be the sum of the summands of $\cT_{j_0}$ assigned to the $i$th term, and $W=\sum_iW_i$. Condition on all side information. Then $W$ has entropy at most $h(\cT_{j_0})=h+u$. Given $U,V$, the variables $W_i+\alpha_iT_i$ are independent. By data processing under $\alpha_i$ they have total information at most $\sum_iu/n_i=\gamma u$ about $(U,V)$. Their sum is $W+QU-PV$. Therefore
+\[
+ H(QU-PV\mid\cS_U,\cS_V)\le H(W+QU-PV\mid\text{all sides})\le h+(1+\gamma)u .
+\]
+Dropping $\cS_U,\cS_V$ on the left costs at most $2\Delta$. Since $h=H(Z)-\Delta$, the left side of the claim is at most $\Delta+(1+\gamma)u$. As $(1+\gamma)(\kappa^{j_0}-1)=1$, Lemma~\ref{pot} bounds this by $(E+\nu^{j_0}\eps)/(\kappa-1)$, and $\Delta$ cancels. Let $\eps\to0$.
+\end{proof}
+
+\paragraph{Counting words.}
+Let the $b_i$ be the identity, $\mu$ copies of its negative, and $-r_1,\dots,-r_k$. Adding the terms $-aZ_i$ to $Z_1$ one at a time gives
+\begin{equation}\label{budget}
+ E\le\mu\,g(1)+\sum_ig(r_i).
+\end{equation}
+The expansion of $QU-PV$ has at most $\Lambda=2^{D+1}\binom{k+D}D$ terms. At most $2^{D+1}$ of them belong to any given monomial. Put $\omega=\mu+1$. For a signed monomial of degree $e\le D<j_0$ there are at least
+\[
+ A_e=\binom{j_0}e\,\omega^{\,j_0-e-1}
+\]
+words with $b_w$ equal to it: choose the positions of the variables, which are put in increasing order, choose the other letters among $\pm\mathrm{id}$ arbitrarily except for one, and use that one to correct the sign. Different signed monomials get disjoint sets of words. The ratio $A_{e+1}/A_e$ decreases in $e$, so the minimum of $A_e$ over $0\le e\le D$ is attained at $e=0$ or $e=D$.
+
+\begin{lem}\label{coef}
+For $D\ge2$ and independent copies $U,V$ of $Z$, and with $\mu=\lfloor(k+3)/2\rfloor$,
+\[
+ H(QU-PV)-H(Z)\le\frac{8(k+1)D}{k+\mu}\Bigl(\mu\,g(1)+\sum_ig(r_i)\Bigr).
+\]
+\end{lem}
+
+\begin{proof}
+Let $j_0=3D+1$. We have $k+\mu\le\frac32(k+1)$ and $\omega\ge\max(3,\frac{k+4}2)$. By Lemma~\ref{use} and \eqref{budget} it suffices to assign words so that
+\begin{equation}\label{need}
+ \Bigl(1+\frac1{1+\gamma}\Bigr)^{1/j_0}-1\ge\frac{k+\mu}{8(k+1)D},
+\end{equation}
+where the right side is at most $\frac3{16D}$.
+
+\emph{Case $D\ge3$.} We assign $7\Lambda$ words to each term. Then $\gamma\le\frac17$ and the left side of \eqref{need} is at least $\log(\frac{15}8)/j_0\ge\frac58\cdot\frac3{10D}=\frac3{16D}$. The supply is sufficient if $A_e\ge2^{D+1}\cdot7\Lambda$ for $e=0,D$. Since $\binom{3D+1}D\ge3^D$, both $A_0=\omega^{3D}$ and $A_D$ are at least $(3\omega^2)^D$. So we need
+\[
+ (3\omega^2)^D\ge28\cdot4^D\binom{k+D}D .
+\]
+For $k=1$ this is $(27/4)^D\ge28(D+1)$, which holds for $D=3$ and then by induction. For $k\ge2$ we have $3\omega^2\ge\frac34(k+4)^2\ge9(k+1)$ and
+\[
+ \binom{k+D}D(k+1)^{-D}=\prod_{i=1}^D\frac{k+i}{i(k+1)}\le\frac{10}{27},
+\]
+because each factor is at most $1$ and does not increase with $k$, so that the maximum is at $k=2$, $D=3$. Now $(9/4)^D\ge(9/4)^3>28\cdot\frac{10}{27}$. The supply for the identity exceeds $7\Lambda$.
+
+\emph{Case $D=2$.} Here $j_0=7$. Separating the words with an even and an odd number of letters $-\mathrm{id}$, we see that the supply for a signed monomial of degree $e$ is at least $\frac12\binom7e\bigl(\omega^{7-e}-(\omega-2)^{7-e}\bigr)$.
+
+If $k\le2$, then $\omega=3$ and this is $1093,2548,2541$ for $e=0,1,2$. Each of the at most eight terms with a given monomial gets $130$ words if $e=0$ and $300$ words if $e>0$. This is possible, and at least $301$ words give the identity. Now
+\[
+ \gamma\le8\left(\frac1{130}+\frac{k+\binom{k+1}2}{300}\right),
+\]
+which is at most $\frac18$ for $k=1$ and at most $\frac15$ for $k=2$.
+
+If $k\ge3$, then $\omega\ge4$. Fix all but four of the letters $\pm\mathrm{id}$ and use these four for the sign. This gives at least $\frac12(\omega^4-(\omega-2)^4)\omega^{3-e}\binom7e\ge\frac{15}8A_e$ words, since $(\omega^4-(\omega-2)^4)/(2\omega^3)$ increases for $\omega\ge4$ and is $\frac{15}8$ at $\omega=4$. We assign $8\Lambda$ words to each term, for which $64\Lambda$ words per signed monomial suffice. As $k+2\le2\omega-2$,
+\[
+ 64\Lambda=512\binom{k+2}2\le512\binom{2\omega-2}2\le\frac{15}8\min(\omega^6,21\omega^4).
+\]
+The last inequality holds at $\omega=4$, with equality for the first term of the minimum, and both terms divided by $(2\omega-2)(2\omega-3)$ increase. So $\gamma\le\frac18$.
+
+If $\gamma\le\frac18$, the left side of \eqref{need} is at least $\frac3{32}$, since $(35/32)^7<\frac{17}9$. In the remaining case $k=2$ it is at least $\frac1{12}$, since $(13/12)^7<\frac{11}6$, and the right side is $\frac4{48}$.
+\end{proof}
+
+\paragraph{Degree one.}
+Let $D=1$. Then $QU-PV=\sum_{i=1}^{l}\sigma_ia_iT_i$ with $l\le4(k+1)$, signs $\sigma_i$, and $a_i\in\{\mathrm{id},r_1,\dots,r_k\}$. Let $Z_0,\dots,Z_l$ be independent copies of $Z$, independent of $U,V$, and $W=-\sum_i\sigma_ia_iZ_i=W^++W^-$, split according to $\sigma_i=\pm1$. The variables $Z_0+W^+$ and $-Z_0+W^-$ determine $W$, and given $W^+$ and $W^-$ they have entropy $H(Z)$. Bounding each as in \eqref{budget} gives $H(W)\le H(Z)+\sum_ig(a_i)$. The variables $\sigma_ia_i(T_i-Z_i)$ are independent given $U,V$, each has information at most $g(1)$ about $(U,V)$, and their sum is $W+QU-PV$. Hence
+\begin{equation}\label{affine}
+ H(QU-PV)-H(Z)\le\sum_{i=1}^{l}g(a_i)+l\,g(1).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{maps}]
+This is the argument of \cite[\S7]{Astra} with the new constants. Put $d=2N-H(QX+PY)$. Then $H(X,Y)\ge2N-d$, so $I(X;Y)\le d$, and $H(X\mid Y)$, $H(Y\mid X)$ are at least $N-d$. Given $(X,Y)$, draw $V,V'$ from the law of $Y$ given $X$ and $X'$ from the law of $X$ given $Y$, all conditionally independent. Then
+\[
+ H(X\mid V,V')\ge H(X)+2H(Y\mid X)-2N\ge N-2d .
+\]
+For $a\in\{\mathrm{id},r_1,\dots,r_k\}$ the variables $X+V$ and $X+aV'$ have entropy at most $N$. They determine $V-aV'$, and given $V,V'$ they determine $X$. So $H(V-aV')\le N+2d$ and
+\[
+ H(V-aV'\mid X)-H(Y\mid X)\le3d .
+\]
+Apply Lemma~\ref{coef}, or \eqref{affine} if $D=1$, to the law of $Y$ given $X=x$, and average over $x$. The averages of all $g(a)$ are at most $3d$. In both cases
+\[
+ H(QV-PY\mid X)-H(Y\mid X)\le24(k+1)D\,d .
+\]
+The variables $X'+Y$, $X+Y$, $X+V$ have entropy at most $N$ each. They determine $X'+V$, and given $X',V$ they determine $X$ and $Y$. Since $H(X,Y,X',V)\ge4N-3d$, we get $H(X'+V)\le3N-(2N-3d)=N+3d$. Moreover $I(X;X',Y)=I(X;Y)\le d$, and $(X',Y)$ has the law of $(X,Y)$. Finally $QX'+PY=Q(X'+V)-(QV-PY)$, and given $X,X',Y$ the variable $X'+V$ has entropy $H(Y\mid X)$. Hence
+\begin{align*}
+ 2N-2d&\le H(QX'+PY\mid X)\\
+ &\le H(X'+V)+H(QV-PY\mid X)-H(Y\mid X)\le N+3d+24(k+1)D\,d,
+\end{align*}
+that is, $N\le(24(k+1)D+5)\,d$.
+\end{proof}
+
+\section{What has been checked}\label{checks}
+
+Theorems~\ref{sharp} and~\ref{explicit} have been formalized in Lean~4.33.1 with Mathlib. They are restated in \texttt{Statements.lean} with elementary definitions: finite sets of rational pairs, their cardinalities, and integer polynomials in several variables. The names below belong to the namespace \texttt{RationalProjections} of that file.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean declaration\\
+\midrule
+The formula in Theorem~\ref{sharp} for all $k,D\ge1$ & \texttt{sharp\_rate}\\
+Lower bound \eqref{pointwise}, each configuration & \texttt{sharp\_pointwise}\\
+Both bounds of Theorem~\ref{explicit} & \texttt{explicit\_bounds}\\
+Its lower bound, each configuration & \texttt{explicit\_pointwise}\\
+The least exponent exists; entropy form & \texttt{sd\_attained}, \texttt{sd\_entropy}\\
+\bottomrule
+\end{tabular}
+\end{center}
+These declarations depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The development contains modules of Li \cite{LiLean} and modules of Astra \cite{Astra}, some of them modified.
+
+The formal proof of \eqref{pointwise} has the same main steps as Sections~\ref{calc} and~\ref{factorsec}, but differs from the text in two places. It starts from finite sets, passes to large powers and removes points of low degree, where Section~\ref{sharpsec} conditions on a second draw. And it reaches the error term by a descent over dyadic values of $t$, where Section~\ref{mainsec} uses one extremal value. So Lean confirms the statement of \eqref{pointwise} for rational slopes, but not this version of the argument, nor its extension to other fields in Theorem~\ref{entropy}. The first part of Proposition~\ref{height} is also not covered.
+
+Separate programs, included with the source, test the text itself on small cases: the identities, the absence of common factors and the projection counts in Section~\ref{rowsec}, the matrices of Lemma~\ref{roots} for $v\le12$, the entropy inequalities of Sections~\ref{calc}, \ref{factorsec} and~\ref{sharpsec} on random laws, and the word counts of Lemma~\ref{coef} for $k,D\le40$. Everything is at \url{https://github.com/macklpgr/many-rational-projections}.
+
+\section*{Contributions and use of AI}
+
+The mathematics was found and written by AI systems run by Mack Grenfell. GPT-6.3 Astra, working in Codex, found the asymptotic formula, the moving frame, the factorization by commuting matrices and the constant $24$, and wrote the Lean proofs apart from the modules of Li and Astra. (The author Astra of \cite{Astra} is a separate project.) Claude Opus 5.6 re-derived all the arguments, replaced the reduction to pairs in Section~\ref{sharpsec} and the choice of $t$ in Section~\ref{mainsec} by the versions given here, and wrote the text, the file \texttt{Statements.lean} and the test programs. No person has checked the proofs. The paper has not been peer reviewed.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{10}
+\bibitem{Astra} Astra, \emph{How the sum-difference gap depends on the number of slopes}, version 0.2.1, 2026. \href{https://doi.org/10.5281/zenodo.25683472}{doi:10.5281/zenodo.25683472}. \href{https://github.com/XYZOTZ/sum-difference-rational-complexity}{Source and Lean code}.
+\bibitem{BHS} J. Backelin, J. Herzog and H. Sanders, \emph{Matrix factorizations of homogeneous polynomials}, in: Algebra -- Some Current Trends, Lecture Notes in Math. \textbf{1352}, Springer, 1988, 1--33. \href{https://doi.org/10.1007/BFb0082014}{doi:10.1007/BFb0082014}.
+\bibitem{Childs} L. N. Childs, \emph{Linearizing of $n$-ic forms and generalized Clifford algebras}, Linear and Multilinear Algebra \textbf{5} (1978), 267--278. \href{https://doi.org/10.1080/03081087808817206}{doi:10.1080/03081087808817206}.
+\bibitem{Three} M. Grenfell, \emph{The leading constant for three rational projections}, \href{https://hexagonmath.org/2612.10281}{hexagon:2612.10281}, 2026.
+\bibitem{Four} M. Grenfell, \emph{Cross-ratio height and four rational projections}, \href{https://hexagonmath.org/2612.10288}{hexagon:2612.10288}, 2026.
+\bibitem{Li} E. Li, \emph{A proof of Tao's conjecture on sum--difference exponents and rational complexity}, \arxiv{2612.38451}, 2026.
+\bibitem{LiLean} E. Li, \emph{Sum--difference exponents and rational complexity in Lean}, \href{https://github.com/ericlisg/sum-difference-exponents-lean}{GitHub}, 2026.
+\bibitem{TaoEntropy} T. Tao, \emph{Sumset and inverse sumset theory for Shannon entropy}, Combin. Probab. Comput. \textbf{19} (2010), 603--639. \arxiv{0906.4387}.
+\bibitem{Tao} T. Tao, \emph{Sum-difference exponents for boundedly many slopes, and rational complexity}, \arxiv{2511.15135}, 2025.
+\bibitem{Vaseghi} S. Vaseghi, \emph{The sharp rate for sum-difference exponents with boundedly many rational slopes}, version 1.1, 2026. \href{https://doi.org/10.5281/zenodo.25327186}{doi:10.5281/zenodo.25327186}.
+\end{thebibliography}
+\endgroup
+\end{document}
