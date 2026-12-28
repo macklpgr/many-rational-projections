@@ -125,7 +125,7 @@ theorem gaps_eq (k D : ℕ) : gaps k D = Slopes.Strips.deficits k D := by
 
 /-! ## The theorems -/
 
-/-- Theorem 1, the explicit bounds. -/
+/-- Theorem 2, the explicit bounds. -/
 theorem explicit_bounds {k D : ℕ} (hk : 0 < k) (hd : 0 < D) :
     1 / (5 + 24 * ((k : ℝ) + 1) * D) ≤ gap k D ∧ gap k D ≤ 1 / (((k : ℝ) + 1) * D + 2) := by
   unfold gap
@@ -139,14 +139,14 @@ theorem explicit_bounds {k D : ℕ} (hk : 0 < k) (hd : 0 < D) :
     have hr := Projections.Joint.strong_gap (by rw [h.length]; exact hk) hd hq
     rwa [h.length] at hr
 
-/-- Theorem 1, the explicit lower bound for every representation of every target. -/
+/-- Theorem 2, the explicit lower bound for every representation of every target. -/
 theorem explicit_pointwise {R : List ℚ} {s : ℚ} {D : ℕ} (hk : 0 < R.length) (hd : 0 < D)
     (h : Represented R s D) :
     1 / (5 + 24 * ((R.length : ℝ) + 1) * D) ≤ 2 - SD R s := by
   rw [sd_eq]
   exact Projections.Joint.strong_gap hk hd (quotient_iff.mpr ((represented_iff R s D).mp ⟨hd, h⟩).2)
 
-/-- Theorem 2, the sharp lower bound for every representation of every target. -/
+/-- Theorem 1, the sharp lower bound for every representation of every target. -/
 theorem sharp_pointwise :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ (R : List ℚ) (s : ℚ) (D : ℕ), 0 < D → Represented R s D →
       1 - C * √(Real.log (2 * ((R.length : ℝ) + 1)) / ((R.length : ℝ) + 1)) ≤
@@ -156,7 +156,7 @@ theorem sharp_pointwise :
   rw [sd_eq]
   exact h R s D hd ((represented_iff R s D).mp ⟨hd, hr⟩).2
 
-/-- Theorem 2, the asymptotic formula with its error term, for all `k, D ≥ 1`. -/
+/-- Theorem 1, the asymptotic formula with its error term, for all `k, D ≥ 1`. -/
 theorem sharp_rate :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ k D : ℕ, 0 < k → 0 < D →
       |(k : ℝ) * D * gap k D - 1| ≤ C * √(Real.log (2 * k) / k) := by
